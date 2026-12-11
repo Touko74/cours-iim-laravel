@@ -1,5 +1,6 @@
 <?php
 
+use App\Http\Controllers\ApiKeyController;
 use App\Http\Controllers\HomeController;
 use App\Http\Controllers\PlaylistController;
 use App\Http\Controllers\TrackController;
@@ -18,6 +19,8 @@ Route::middleware(['auth:sanctum', config('jetstream.auth_session'), 'verified']
 
     Route::resource('playlists', PlaylistController::class);
 
+    Route::resource('api-keys', ApiKeyController::class)->only(['index', 'store', 'update', 'destroy']);
+
     Route::middleware(IsAdmin::class)->group(function () {
         Route::prefix('tracks')->name('tracks.')->group(function () {
             Route::get('create', [TrackController::class, 'create'])->name('create');
@@ -28,4 +31,3 @@ Route::middleware(['auth:sanctum', config('jetstream.auth_session'), 'verified']
         });
     });
 });
-

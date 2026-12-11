@@ -35,9 +35,10 @@ class HandleInertiaRequests extends Middleware
      */
     public function share(Request $request): array
     {
-        return [
-            ...parent::share($request),
-            'isAdmin' => $request->user()?->admin,
-        ];
+       return [
+    ...parent::share($request),
+    'isAdmin' => $request->user()?->admin,
+    'newKey' => fn () => $request->session()->get('newKey'),
+];
     }
 }
