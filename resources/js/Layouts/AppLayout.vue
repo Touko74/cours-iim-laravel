@@ -51,6 +51,9 @@ const logout = () => {
                                 <NavLink :href="route('dashboard')" :active="route().current('dashboard')">
                                     Dashboard
                                 </NavLink>
+                                <NavLink :href="route('api-keys.index')" :active="route().current('api-keys.index')">
+                                    Clés API
+                                </NavLink>
                             </div>
                         </div>
 
