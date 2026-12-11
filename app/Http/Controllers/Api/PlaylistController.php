@@ -7,5 +7,10 @@ use Illuminate\Http\Request;
 
 class PlaylistController extends Controller
 {
-    //
+    public function index(Request $request)
+    {
+        return response()->json(
+            $request->user()->playlists()->with('tracks')->get()
+        );
+    }
 }
